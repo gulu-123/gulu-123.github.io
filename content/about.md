@@ -20,4 +20,8 @@ hideMeta: true
 
 ## 关于这些记录
 
-学习笔记来自实际学习中的问题与整理。项目区目前仍是明确标注的构想示例，等待后续实践补充。
+学习时，我会把没想明白的问题写在标题里，再用代码、手推例子或实验记录回答它。
+
+在 [RK3568 视频采集项目]({{< relref "/projects/rk3568-camera-terminal.md" >}}) 里，我关注的是处理线程跟不上采集速度时，帧去了哪里。在 [移动机器人团队项目]({{< relref "/projects/workbench-mobile-home-robot.md" >}}) 里，我参与了 Linux 虚拟 CAN 驱动开发，记录通信故障如何复现和恢复。
+
+[在 GitHub 查看我的项目 ↗](https://github.com/gulu-123)

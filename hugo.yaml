@@ -35,7 +35,7 @@ params:
   DateFormat: 2006.01.02
   homeInfoParams:
     Title: 学有所记，做有所获。
-    Content: 我是 gulu。在源码、系统与机器人之间，记录每一次理解，也留下动手实践的过程。
+    Content: 我是 gulu。这里有我学 C++、操作系统和计算机网络时的疑问，也有在开发板和机器人上寻找答案的过程。
   label:
     text: gulu
   assets:

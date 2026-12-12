@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ $notes := where site.RegularPages "Section" "notes" }}
+{{ $pager := .Paginate $notes }}
+<div class="journal">
+  {{ if eq $pager.PageNumber 1 }}{{ partial "home_info.html" . }}{{ end }}
+  <div class="journal-columns">
+    <section>
+      <div class="section-title"><h2>最近记录</h2><a href="{{ "archives/" | relURL }}">时间归档 ↗</a></div>
+      {{ range $pager.Pages }}
+      <article class="journal-note">
+        <div class="dateline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+          {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        </div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Summary | plainify | htmlUnescape }}</p>
+      </article>
+      {{ end }}
+      {{ if gt $pager.TotalPages 1 }}
+      <nav class="journal-pages" aria-label="笔记分页">
+        {{ with $pager.Prev }}<a href="{{ .URL }}">← 较新笔记</a>{{ end }}
+        <span>{{ $pager.PageNumber }} / {{ $pager.TotalPages }}</span>
+        {{ with $pager.Next }}<a href="{{ .URL }}">较早笔记 →</a>{{ end }}
+      </nav>
+      {{ end }}
+    </section>
+    <aside class="journal-side">
+      <section class="journal-works">
+      <div class="section-title"><h2>项目与实践</h2><a href="{{ "projects/" | relURL }}">全部 ↗</a></div>
+      {{ with site.GetPage "projects" }}
+      {{ range first 2 .RegularPages.ByWeight }}
+      <article class="journal-project">
+        <div class="dateline">{{ .Params.status }}</div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Summary | plainify }}</p>
+      </article>
+      {{ end }}{{ end }}
+      </section>
+      {{ partial "topics.html" . }}
+    </aside>
+  </div>
+</div>
+{{ end }}

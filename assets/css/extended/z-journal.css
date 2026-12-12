@@ -1,0 +1,84 @@
+/* 沿用纸墨配色，让标题、日期和细线承担分隔。 */
+.header-nav { border-bottom: 1px solid var(--border); align-items:center; }
+#menu a { font-size:15px; }
+#menu a .active { color:var(--ink-vermilion); border-color:currentColor; }
+.main:has(.journal), .main:has(.project-page-header) { max-width:calc(var(--nav-width) + 2 * var(--gap)); padding-top:0; }
+.journal-cover {display:grid;grid-template-columns: 1.1fr 1fr;align-items:center;gap:24px;padding:42px 0 46px;}
+.journal-cover h1 {font:600 clamp(32px,3.7vw,46px)/1.45 var(--serif);letter-spacing:.025em;text-wrap:balance;}
+.journal-cover p {max-width:27em;margin:16px 0 22px;font:18px/1.85 var(--book-font);color:var(--content);text-wrap:pretty;}
+.journal-cover nav {display:flex;gap:24px;font-size:14px;color:var(--ink-green);}
+.journal-cover nav a {border-bottom:1px solid var(--tertiary);padding-bottom:3px;}
+.landscape {width:100%;color:var(--content);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 93%,transparent);}
+.journal-columns {display:grid;grid-template-columns:minmax(0,2fr) minmax(285px,1fr);gap:clamp(40px,6vw,84px);}
+.section-title {display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--primary);padding-bottom:12px;}
+.section-title h2 {font:600 24px/1.5 var(--serif);}
+.section-title>a {color:var(--secondary);font-size:13px;}
+.journal-note,.journal-project {padding:23px 0 24px;border-bottom:1px solid var(--border);}
+.dateline {display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--ink-green);font-size:13px;}
+.dateline time {font:12px var(--code-font);color:var(--secondary);}
+.dateline time::after {content:"";display:inline-block;height:10px;border-right:1px solid var(--border);margin-left:14px;}
+.journal h3 {font:600 21px/1.6 var(--serif);letter-spacing:.01em;margin:7px 0;text-wrap:pretty;}
+.journal-project h3 {font-size:19px;}
+.journal-note p,.journal-project p {font:16px/1.8 var(--book-font);color:var(--content);}
+.journal a:hover,.gulu-project a:hover {color:var(--ink-vermilion);}
+.journal-pages {display:flex;gap:23px;justify-content:center;align-items:center;padding:28px 0;font-size:14px;}
+.journal-pages span {color:var(--secondary);}
+.journal-side .topic-browser {margin-top:24px;}
+.journal-side .topic-panel {left:auto;width:min(460px,calc(100% + 80px));}
+.journal-side .topic-toggle-hint {display:none;}
+.journal-side .topic-toggle, .journal-side .topic-option strong {font-size:15px;}
+.journal-side .topic-toggle-end,.journal-side .topic-option small,.journal-side .topic-panel-heading {font-size:12px;}
+/* 内页放大辅助文字，长代码与表格只在自身区域滚动。 */
+.entry-footer,.post-meta,.footer,.project-status,.project-stack li {font-size:13px;}
+.post-content {overflow-wrap:anywhere;}
+.post-content pre {overflow-x:auto;}
+.post-content table {font-size:16px;}
+.post-content h2 {text-wrap:pretty;}
+.project-page-header {margin-top:44px;}
+.gulu-project-grid {align-items:stretch;}
+.gulu-project {display:flex;flex-direction:column;padding:30px;}
+.gulu-project h2 {font-size:22px;text-wrap:balance;}
+.gulu-project h2 a {text-wrap:balance;}
+.journal-project h3 {text-wrap:balance;}
+.journal-pages a:hover {text-decoration:underline;}
+.journal:not(:has(.journal-cover)) {padding-top:36px;}
+.gulu-project p {margin-bottom:20px;}
+.project-stack {margin-top:auto;}
+.project-more {color:var(--ink-green);font-size:14px;}
+.project-no {font-style:italic;color:var(--ink-vermilion);}
+@media(max-width:850px){
+ .journal-columns {grid-template-columns:1fr;gap:32px;}
+ .journal-side .topic-panel {width:100%;}
+ .journal-cover {gap:0;grid-template-columns:1.35fr 1fr;}
+ .journal-cover h1 {font-size:clamp(26px,4.25vw,34px);}
+ .journal-cover p {font-size:16px;}
+ .journal-side {display:contents;}
+ .journal-side .topic-browser {grid-row:1;margin:0;}
+ .journal-side .topic-panel {top:calc(100% + 8px);bottom:auto;}
+ .journal-side .topic-browser::after {top:100%;bottom:auto;}
+}
+@media(max-width:660px){
+ .header-nav {column-gap:6px;--header-height:68px;}
+ .header-nav .logo {column-gap:2px;}
+ .header-nav #theme-toggle {margin:0;padding:4px;}
+ #menu {gap:clamp(9px,3vw,17px);}
+ #menu a {font-size:13px;}
+ .journal-cover {position:relative;display:block;padding:34px 0 30px;}
+ .journal-cover h1 {font-size:clamp(25px,6.9vw,35px);}
+ .journal-cover p {font-size:16px;margin:13px 0 16px;max-width:30em;}
+ .journal-cover nav {font-size:13px;gap:16px;}
+ .landscape {display:block;width:78%;margin:-8px 0 -8px auto;max-width:310px;pointer-events:none;}
+ .journal-columns {gap:24px;}
+ .journal h3 {font-size:18px;}
+ .journal-note,.journal-project {padding:19px 0;}
+ .section-title h2 {font-size:21px;}
+ .gulu-project {padding:21px;}
+ .gulu-project h2 {font-size:19px;}
+ .post-content table {font-size:15px;}
+}
+@media(max-width:360px){
+ .header-nav {padding:0 12px;}
+ #menu {gap:8px;}
+ #menu a {font-size:12px;}
+ .logo>a::after{margin-left:0;}
+}
