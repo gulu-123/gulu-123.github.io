@@ -8,9 +8,9 @@
 .journal-cover p {max-width:27em;margin:16px 0 22px;font:18px/1.85 var(--book-font);color:var(--content);text-wrap:pretty;}
 .journal-cover nav {display:flex;gap:24px;font-size:14px;color:var(--ink-green);}
 .journal-cover nav a {border-bottom:1px solid var(--tertiary);padding-bottom:3px;}
-.landscape {width:100%;color:var(--content);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 93%,transparent);}
+.landscape {width:100%;color:var(--ink-landscape);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 93%,transparent);}
 .journal-columns {display:grid;grid-template-columns:minmax(0,2fr) minmax(285px,1fr);gap:clamp(40px,6vw,84px);}
-.section-title {display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--primary);padding-bottom:12px;}
+.section-title {display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink-landscape);padding-bottom:12px;}
 .section-title h2 {font:600 24px/1.5 var(--serif);}
 .section-title>a {color:var(--secondary);font-size:13px;}
 .journal-note,.journal-project {padding:23px 0 24px;border-bottom:1px solid var(--border);}
