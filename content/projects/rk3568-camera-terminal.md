@@ -25,6 +25,8 @@ ShowPostNavLinks: false
 
 ## 采集与处理如何协作
 
+项目复盘：[从 C++ 队列到 V4L2，mmap 后为什么还要复制？]({{< relref "/notes/rk3568-v4l2-frame-queue" >}}) 跟着一帧图像看缓冲区何时归还，再用慢处理实验核对丢帧去向。
+
 ```text
 采集主线程：poll → DQBUF → 校验 → 复制像素 → QBUF → 入队
 处理线程：  出队 → 可选模拟延时 → 保存抓拍 / 消费图像
